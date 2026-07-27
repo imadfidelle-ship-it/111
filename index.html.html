@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boutique SI | حذاء رياضي أصلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0A08;
+    --bg2:#141210;
+    --panel: rgba(255,255,255,0.035);
+    --gold:#D4AF37;
+    --gold-soft: rgba(212,175,55,0.16);
+    --text:#F3EFE6;
+    --muted:#A79C8A;
+    --red:#FF4136;
+    --line: rgba(212,175,55,0.2);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Cairo', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ---------- TOP BAR ---------- */
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 6vw;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    z-index:20;
+  }
+
+  .logo{ display:flex; align-items:center; gap:14px; }
+
+  .logo-ring{
+    width:56px; height:56px;
+    border-radius:50%;
+    border:1.5px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Tajawal', sans-serif;
+    font-weight:700; font-size:1.1rem;
+    color:var(--gold);
+    box-shadow:0 0 18px rgba(212,175,55,0.35);
+    animation: pulseRing 3.5s ease-in-out infinite;
+  }
+
+  @keyframes pulseRing{
+    0%,100%{ box-shadow:0 0 12px rgba(212,175,55,0.25); }
+    50%{ box-shadow:0 0 26px rgba(212,175,55,0.55); }
+  }
+
+  .logo-text .name{ font-weight:800; font-size:1.1rem; letter-spacing:1px; }
+  .logo-text .tag{ font-size:0.68rem; letter-spacing:2px; color:var(--muted); text-transform:uppercase; }
+
+  .top-cta{
+    border:1px solid var(--gold);
+    color:var(--gold);
+    padding:9px 22px;
+    font-size:0.85rem;
+    font-weight:700;
+    border-radius:2px;
+    transition:.25s;
+  }
+  .top-cta:hover{ background:var(--gold); color:#0B0A08; }
+
+  /* ---------- BACKDROP GLOW ---------- */
+  .glow-bg{
+    position:absolute;
+    top:0; right:-10%;
+    width:640px; height:640px;
+    background:radial-gradient(circle, rgba(212,175,55,0.16) 0%, transparent 70%);
+    filter:blur(40px);
+    z-index:0;
+    pointer-events:none;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    padding:60px 6vw 50px;
+    align-items:center;
+    overflow:hidden;
+  }
+
+  @media(max-width:880px){
+    .hero{ grid-template-columns:1fr; padding-top:40px; }
+  }
+
+  .particle{
+    position:absolute;
+    width:6px; height:6px;
+    border-radius:50%;
+    background:var(--gold);
+    opacity:0.5;
+    animation: floaty 6s ease-in-out infinite;
+    z-index:1;
+  }
+  @keyframes floaty{
+    0%,100%{ transform:translateY(0) translateX(0); opacity:0.25; }
+    50%{ transform:translateY(-22px) translateX(8px); opacity:0.7; }
+  }
+
+  .hero-text{ position:relative; z-index:2; }
+
+  .eyebrow-line{
+    display:flex; align-items:center; gap:10px;
+    font-size:0.78rem; letter-spacing:2px; color:var(--gold);
+    font-weight:700; margin-bottom:18px;
+  }
+  .eyebrow-line .dot{
+    width:7px; height:7px; border-radius:50%; background:var(--gold);
+    animation: dotPulse 1.6s ease-in-out infinite;
+  }
+  @keyframes dotPulse{ 0%,100%{ opacity:1; } 50%{ opacity:0.25; } }
+
+  .hero-text h1{
+    font-size:clamp(2.1rem, 4.6vw, 3.3rem);
+    font-weight:900;
+    line-height:1.25;
+    margin-bottom:18px;
+    background:linear-gradient(90deg, #F3EFE6 30%, var(--gold) 60%, #F3EFE6 90%);
+    background-size:200% auto;
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation: shine 5s linear infinite;
+  }
+  @keyframes shine{
+    0%{ background-position:0% center; }
+    100%{ background-position:200% center; }
+  }
+
+  .hero-text p{ font-size:1.02rem; color:var(--muted); max-width:520px; margin-bottom:28px; }
+
+  .price-box{
+    display:inline-flex;
+    align-items:center;
+    gap:16px;
+    padding:16px 26px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    backdrop-filter:blur(8px);
+    border-radius:4px;
+  }
+
+  .price-box .label{ font-size:0.75rem; letter-spacing:1.5px; color:var(--muted); }
+  .price-box .amount{ font-size:2.3rem; font-weight:900; color:var(--red); line-height:1; text-shadow:0 0 18px rgba(255,65,54,0.4); }
+  .price-box .cur{ font-size:0.85rem; color:var(--red); }
+
+  .cta-row{ margin-top:30px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+
+  .cta-btn{
+    position:relative;
+    overflow:hidden;
+    display:inline-block;
+    background:var(--gold);
+    color:#0B0A08;
+    padding:16px 38px;
+    font-weight:800;
+    font-size:1rem;
+    cursor:pointer;
+    border:none;
+    border-radius:2px;
+  }
+  .cta-btn::after{
+    content:'';
+    position:absolute; top:0; left:-60%;
+    width:40%; height:100%;
+    background:rgba(255,255,255,0.4);
+    transform:skewX(-20deg);
+    animation: shimmer 2.6s ease-in-out infinite;
+  }
+  @keyframes shimmer{
+    0%{ left:-60%; }
+    50%{ left:120%; }
+    100%{ left:120%; }
+  }
+
+  .rating-mini{ font-size:0.85rem; color:var(--muted); }
+  .rating-mini b{ color:var(--gold); }
+
+  /* ---------- HERO IMAGE ---------- */
+  .hero-visual{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .orbit{
+    position:absolute;
+    width:112%;
+    aspect-ratio:1/1;
+    border:1px dashed rgba(212,175,55,0.35);
+    border-radius:50%;
+    animation: rotate 40s linear infinite;
+  }
+  .orbit.two{
+    width:126%;
+    border-color:rgba(212,175,55,0.16);
+    animation-duration:60s;
+    animation-direction:reverse;
+  }
+  @keyframes rotate{ from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }
+
+  .hero-img-wrap{
+    position:relative;
+    width:88%;
+    aspect-ratio:1/1;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,0.55), 0 0 0 1px var(--line);
+    animation: floatCard 5s ease-in-out infinite;
+  }
+  @keyframes floatCard{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-12px); }
+  }
+
+  .hero-img-wrap img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
+  .badge-float{
+    position:absolute;
+    background:var(--bg2);
+    border:1px solid var(--gold);
+    color:var(--gold);
+    font-size:0.78rem;
+    font-weight:800;
+    padding:9px 16px;
+    border-radius:4px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.4);
+    animation: floatBadge 4s ease-in-out infinite;
+    z-index:3;
+  }
+  .badge-original{ top:6%; left:-4%; }
+  .badge-delivery{ bottom:8%; right:-4%; animation-delay:1.2s; }
+  @keyframes floatBadge{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-10px); }
+  }
+
+  /* ---------- MARQUEE TICKER ---------- */
+  .marquee{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:var(--bg2);
+    overflow:hidden;
+    padding:14px 0;
+    position:relative;
+    z-index:2;
+  }
+  .marquee-track{
+    display:flex;
+    width:max-content;
+    animation: scrollLeft 22s linear infinite;
+    gap:0;
+  }
+  .marquee-track span{
+    padding:0 40px;
+    font-size:0.85rem;
+    font-weight:700;
+    color:var(--gold);
+    letter-spacing:0.5px;
+    white-space:nowrap;
+  }
+  @keyframes scrollLeft{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+
+  /* ---------- STATS ---------- */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:22px;
+    padding:56px 6vw;
+    text-align:center;
+  }
+  @media(max-width:760px){ .stats{ grid-template-columns:repeat(2, 1fr); } }
+
+  .stat-num{
+    font-size:2.2rem;
+    font-weight:900;
+    color:var(--gold);
+  }
+  .stat-label{ font-size:0.85rem; color:var(--muted); margin-top:4px; }
+
+  /* ---------- FEATURES ---------- */
+  .features{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:22px;
+    padding:10px 6vw 56px;
+  }
+  @media(max-width:760px){ .features{ grid-template-columns:repeat(2, 1fr); } }
+
+  .feature{
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:22px 20px;
+    border-radius:6px;
+    transition:.25s;
+  }
+  .feature:hover{ transform:translateY(-6px); border-color:var(--gold); }
+  .feature .icon{ font-size:1.4rem; margin-bottom:10px; }
+  .feature h4{ font-size:0.98rem; font-weight:700; margin-bottom:4px; }
+  .feature p{ font-size:0.82rem; color:var(--muted); }
+
+  /* ---------- WHY ---------- */
+  .why{ padding:50px 6vw 60px; text-align:center; }
+  .eyebrow{ font-size:0.78rem; letter-spacing:2px; color:var(--gold); font-weight:700; margin-bottom:10px; }
+  .why h2, .section-title{ font-size:1.9rem; font-weight:900; margin-bottom:44px; }
+
+  .why-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:26px;
+    max-width:1000px;
+    margin:0 auto;
+  }
+  @media(max-width:800px){ .why-grid{ grid-template-columns:1fr; } }
+
+  .why-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:32px 24px;
+    text-align:right;
+    border-radius:6px;
+    transition:.25s;
+  }
+  .why-card:hover{ border-color:var(--gold); transform:translateY(-6px); }
+  .why-card .num{ font-family:'Tajawal', sans-serif; font-size:0.85rem; color:var(--gold); font-weight:700; margin-bottom:10px; }
+  .why-card h3{ font-size:1.08rem; font-weight:700; margin-bottom:8px; }
+  .why-card p{ font-size:0.9rem; color:var(--muted); }
+
+  /* ---------- COLORS ---------- */
+  .colors{ padding:20px 6vw 60px; text-align:center; }
+  .section-sub{ color:var(--muted); font-size:0.95rem; margin-bottom:40px; }
+
+  .color-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:28px;
+    text-align:right;
+  }
+  @media(max-width:860px){ .color-grid{ grid-template-columns:1fr; } }
+
+  .color-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    overflow:hidden;
+    cursor:pointer;
+    border-radius:6px;
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .color-card:hover{ transform:translateY(-6px); box-shadow:0 16px 34px rgba(0,0,0,0.4); }
+  .color-card.active{ border-color:var(--gold); box-shadow:0 0 0 1px var(--gold), 0 16px 34px rgba(212,175,55,0.15); }
+
+  .color-img-wrap{ overflow:hidden; }
+  .color-img{
+    width:100%; aspect-ratio:1/1;
+    object-fit:cover; display:block;
+    background:#2a261f;
+    transition:transform .5s ease;
+  }
+  .color-card:hover .color-img{ transform:scale(1.06); }
+
+  .color-body{ padding:18px 20px 22px; display:flex; align-items:center; justify-content:space-between; }
+  .color-name{ display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.02rem; }
+
+  .swatch{ width:20px; height:20px; border-radius:50%; border:1px solid rgba(255,255,255,0.25); }
+  .swatch.beige{ background:#C7A97A; }
+  .swatch.gris{ background:#7C848C; }
+  .swatch.aswad{ background:#181818; }
+
+  .pick-btn{
+    font-size:0.85rem; font-weight:700; color:var(--gold);
+    border:1px solid var(--gold); background:transparent;
+    padding:8px 16px; cursor:pointer; border-radius:3px;
+    transition:.2s;
+  }
+  .color-card.active .pick-btn{ background:var(--gold); color:#0B0A08; }
+
+  /* ---------- URGENCY / COUNTDOWN ---------- */
+  .urgency{
+    margin:0 6vw 60px;
+    background:linear-gradient(120deg, rgba(212,175,55,0.14), rgba(255,65,54,0.08));
+    border:1px solid var(--gold);
+    border-radius:8px;
+    padding:32px 6vw;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:20px;
+  }
+  .urgency-text .eyebrow{ margin-bottom:6px; }
+  .urgency-text h3{ font-size:1.35rem; font-weight:800; }
+
+  .timer{ display:flex; gap:14px; }
+  .timer-box{
+    background:var(--bg2);
+    border:1px solid var(--line);
+    padding:12px 16px;
+    text-align:center;
+    border-radius:6px;
+    min-width:64px;
+  }
+  .timer-box .val{ font-size:1.5rem; font-weight:900; color:var(--gold); }
+  .timer-box .lbl{ font-size:0.68rem; color:var(--muted); margin-top:2px; }
+
+  /* ---------- TRUST ---------- */
+  .trust{
+    display:grid;
+    grid-template-columns:repeat(5, 1fr);
+    gap:18px;
+    padding:40px 6vw;
+    background:var(--bg2);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  @media(max-width:800px){ .trust{ grid-template-columns:repeat(2, 1fr); } }
+
+  .trust-item{ text-align:center; }
+  .trust-item .icon{ font-size:1.4rem; margin-bottom:8px; }
+  .trust-item h4{ font-size:0.85rem; font-weight:700; margin-bottom:4px; }
+  .trust-item p{ font-size:0.75rem; color:var(--muted); }
+
+  /* ---------- ORDER FORM ---------- */
+  .order-section{ padding:64px 6vw 100px; position:relative; }
+
+  .order-wrap{
+    max-width:600px;
+    margin:0 auto;
+    background:var(--panel);
+    backdrop-filter:blur(10px);
+    padding:42px 34px;
+    border:1px solid var(--line);
+    border-radius:10px;
+  }
+
+  .order-wrap h2{ font-size:1.7rem; font-weight:900; margin-bottom:8px; text-align:center; }
+  .order-wrap .sub{ text-align:center; color:var(--muted); font-size:0.9rem; margin-bottom:32px; }
+
+  form{ display:flex; flex-direction:column; gap:16px; }
+
+  label{ font-size:0.85rem; font-weight:700; margin-bottom:6px; display:block; color:var(--text); }
+
+  input, select{
+    width:100%;
+    background:#1A1712;
+    border:1px solid var(--line);
+    padding:13px 14px;
+    font-family:'Cairo', sans-serif;
+    font-size:0.98rem;
+    color:var(--text);
+    border-radius:4px;
+  }
+  input::placeholder{ color:#6b6255; }
+  input:focus, select:focus{ outline:none; border-color:var(--gold); }
+
+  .row2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media(max-width:560px){ .row2{ grid-template-columns:1fr; } }
+
+  .submit-btn{
+    position:relative;
+    overflow:hidden;
+    margin-top:8px;
+    background:var(--red);
+    color:#fff;
+    border:none;
+    padding:16px 0;
+    font-weight:800;
+    font-size:1.02rem;
+    cursor:pointer;
+    border-radius:4px;
+  }
+  .submit-btn::after{
+    content:'';
+    position:absolute; top:0; left:-60%;
+    width:40%; height:100%;
+    background:rgba(255,255,255,0.3);
+    transform:skewX(-20deg);
+    animation: shimmer 3s ease-in-out infinite;
+  }
+  .submit-btn:disabled{ opacity:0.6; cursor:not-allowed; }
+
+  .status{ margin-top:16px; font-size:0.9rem; text-align:center; display:none; font-weight:700; }
+  .status.ok{ color:#4CAF50; display:block; }
+  .status.err{ color:var(--red); display:block; }
+
+  /* ---------- STICKY BAR ---------- */
+  .sticky-bar{
+    position:fixed;
+    bottom:0; left:0; right:0;
+    background:var(--bg2);
+    border-top:1px solid var(--gold);
+    padding:14px 6vw;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    z-index:50;
+    transform:translateY(120%);
+    transition:transform .35s ease;
+  }
+  .sticky-bar.show{ transform:translateY(0); }
+  .sticky-bar .sb-price{ font-weight:800; color:var(--gold); }
+  .sticky-bar .sb-btn{
+    background:var(--gold);
+    color:#0B0A08;
+    border:none;
+    padding:11px 26px;
+    font-weight:800;
+    font-size:0.9rem;
+    cursor:pointer;
+    border-radius:3px;
+  }
+
+  footer{
+    text-align:center;
+    padding:26px;
+    font-size:0.82rem;
+    color:var(--muted);
+    border-top:1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-ring">SI</div>
+    <div class="logo-text">
+      <div class="name">Boutique SI</div>
+      <div class="tag">Exclusive Sneakers</div>
+    </div>
+  </div>
+  <a class="top-cta" href="#order">اطلب الآن</a>
+</div>
+
+<section class="hero">
+  <div class="glow-bg"></div>
+  <div class="particle" style="top:15%; left:8%; animation-delay:0s;"></div>
+  <div class="particle" style="top:40%; left:20%; animation-delay:1.2s;"></div>
+  <div class="particle" style="top:70%; left:12%; animation-delay:2.1s;"></div>
+  <div class="particle" style="top:25%; left:45%; animation-delay:.6s;"></div>
+
+  <div class="hero-text">
+    <div class="eyebrow-line"><span class="dot"></span> إصدار حصري محدود</div>
+    <h1>أداء يليق بأسلوبك</h1>
+    <p>حذاء رياضي بتصميم عصري وراحة تدوم طوال اليوم، مصنوع من مواد عالية الجودة لإطلالة مميزة في كل خطوة.</p>
+    <div class="price-box">
+      <div>
+        <div class="label">السعر</div>
+        <div style="display:flex; align-items:baseline; gap:6px;">
+          <span class="amount">2500</span><span class="cur">دج</span>
+        </div>
+      </div>
+    </div>
+    <div class="cta-row">
+      <button class="cta-btn" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">اطلب الآن</button>
+      <div class="rating-mini">⭐⭐⭐⭐⭐ <b>4.9</b> — أكثر من 500 عملية شراء</div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="orbit"></div>
+    <div class="orbit two"></div>
+    <div class="hero-img-wrap">
+      <img src="pic0.jpg" alt="Boutique SI - حذاء رياضي">
+    </div>
+    <div class="badge-float badge-original">✓ أصلي 100%</div>
+    <div class="badge-float badge-delivery">🚚 توصيل لكل الولايات</div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>✦ توصيل لكل الولايات 58</span>
+    <span>✦ دفع عند الاستلام</span>
+    <span>✦ ضمان استرجاع</span>
+    <span>✦ منتج أصلي 100%</span>
+    <span>✦ جودة تدوم</span>
+    <span>✦ توصيل لكل الولايات 58</span>
+    <span>✦ دفع عند الاستلام</span>
+    <span>✦ ضمان استرجاع</span>
+    <span>✦ منتج أصلي 100%</span>
+    <span>✦ جودة تدوم</span>
+  </div>
+</div>
+
+<section class="stats reveal">
+  <div>
+    <div class="stat-num" data-target="500">0</div>
+    <div class="stat-label">زبون راضٍ</div>
+  </div>
+  <div>
+    <div class="stat-num" data-target="58">0</div>
+    <div class="stat-label">ولاية نغطيها</div>
+  </div>
+  <div>
+    <div class="stat-num" data-target="100">0</div>
+    <div class="stat-label">% منتج أصلي</div>
+  </div>
+  <div>
+    <div class="stat-num" data-target="24">0</div>
+    <div class="stat-label">دعم على مدار الساعة</div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature reveal"><div class="icon">🪶</div><h4>خفيف ومريح</h4><p>راحة تدوم طوال اليوم</p></div>
+  <div class="feature reveal"><div class="icon">👟</div><h4>ثبات قوي</h4><p>تصميم يمنحك توازناً مثالياً</p></div>
+  <div class="feature reveal"><div class="icon">🌬️</div><h4>تهوية مثالية</h4><p>تحافظ على انتعاش قدميك</p></div>
+  <div class="feature reveal"><div class="icon">🔗</div><h4>متانة تدوم</h4><p>مصممة لتحمل كل الظروف</p></div>
+</section>
+
+<section class="why">
+  <div class="eyebrow reveal">لماذا تختار Boutique SI</div>
+  <h2 class="reveal">جودة تستحق ثقتك</h2>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="num">01</div>
+      <h3>منتج أصلي 100%</h3>
+      <p>نضمن لك منتجاً أصلياً بمواصفات دقيقة، بعيداً عن أي تقليد أو غش في الجودة.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="num">02</div>
+      <h3>توصيل سريع لكل الولايات</h3>
+      <p>نوصل طلبك أينما كنت في الجزائر، في وقت قياسي وبأمان تام.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="num">03</div>
+      <h3>إمكانية الإرجاع</h3>
+      <p>إذا لم يعجبك المنتج، خدمة إرجاع مرنة تضمن راحتك التامة.</p>
+    </div>
+  </div>
+</section>
+
+<section class="colors" id="colors">
+  <div class="section-title reveal">اختر لونك المفضل</div>
+  <div class="section-sub reveal">متوفر بثلاثة ألوان أنيقة تناسب كل ذوق</div>
+
+  <div class="color-grid">
+    <div class="color-card reveal" data-color="بيج" onclick="selectColor(this, 'بيج')">
+      <div class="color-img-wrap"><img class="color-img" src="pic1.jpg" alt="لون بيج"></div>
+      <div class="color-body">
+        <div class="color-name"><span class="swatch beige"></span> بيج</div>
+        <button class="pick-btn" type="button">اختيار</button>
+      </div>
+    </div>
+
+    <div class="color-card reveal" data-color="رمادي" onclick="selectColor(this, 'رمادي')">
+      <div class="color-img-wrap"><img class="color-img" src="pic2.jpg" alt="لون رمادي"></div>
+      <div class="color-body">
+        <div class="color-name"><span class="swatch gris"></span> رمادي</div>
+        <button class="pick-btn" type="button">اختيار</button>
+      </div>
+    </div>
+
+    <div class="color-card reveal" data-color="أسود" onclick="selectColor(this, 'أسود')">
+      <div class="color-img-wrap"><img class="color-img" src="pic3.jpg" alt="لون أسود"></div>
+      <div class="color-body">
+        <div class="color-name"><span class="swatch aswad"></span> أسود</div>
+        <button class="pick-btn" type="button">اختيار</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="urgency reveal">
+  <div class="urgency-text">
+    <div class="eyebrow">عرض لفترة محدودة</div>
+    <h3>احجز مقاسك قبل نفاد الكمية</h3>
+  </div>
+  <div class="timer" id="timer">
+    <div class="timer-box"><div class="val" id="t-h">00</div><div class="lbl">ساعة</div></div>
+    <div class="timer-box"><div class="val" id="t-m">00</div><div class="lbl">دقيقة</div></div>
+    <div class="timer-box"><div class="val" id="t-s">00</div><div class="lbl">ثانية</div></div>
+  </div>
+</div>
+
+<section class="trust">
+  <div class="trust-item"><div class="icon">🛡️</div><h4>جودة مضمونة</h4><p>مواد عالية الجودة مختارة بعناية</p></div>
+  <div class="trust-item"><div class="icon">🚚</div><h4>توصيل سريع</h4><p>إلى جميع الولايات في وقت قياسي</p></div>
+  <div class="trust-item"><div class="icon">📦</div><h4>إرجاع سهل</h4><p>خدمة عملاء متاحة دائماً</p></div>
+  <div class="trust-item"><div class="icon">⭐</div><h4>منتج أصلي</h4><p>نضمن لك منتجاً أصلياً 100%</p></div>
+  <div class="trust-item"><div class="icon">💬</div><h4>دعم مباشر</h4><p>نتواصل معك لتأكيد طلبك</p></div>
+</section>
+
+<section class="order-section" id="order">
+  <div class="order-wrap reveal">
+    <h2>أكمل طلبك الآن</h2>
+    <div class="sub">املأ معلوماتك وسنتواصل معك لتأكيد الطلب والتوصيل</div>
+
+    <form id="orderForm">
+      <div>
+        <label for="loun">اللون</label>
+        <select id="loun" required>
+          <option value="بيج">بيج</option>
+          <option value="رمادي">رمادي</option>
+          <option value="أسود">أسود</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="nom">الاسم الكامل</label>
+        <input type="text" id="nom" required placeholder="اسمك الكامل">
+      </div>
+
+      <div>
+        <label for="telephone">رقم الهاتف</label>
+        <input type="tel" id="telephone" required placeholder="05XXXXXXXX">
+      </div>
+
+      <div>
+        <label for="wilaya">الولاية</label>
+        <select id="wilaya" required>
+          <option value="" disabled selected>اختر ولايتك</option>
+          <option value="01 - أدرار">01 - أدرار</option>
+          <option value="02 - الشلف">02 - الشلف</option>
+          <option value="03 - الأغواط">03 - الأغواط</option>
+          <option value="04 - أم البواقي">04 - أم البواقي</option>
+          <option value="05 - باتنة">05 - باتنة</option>
+          <option value="06 - بجاية">06 - بجاية</option>
+          <option value="07 - بسكرة">07 - بسكرة</option>
+          <option value="08 - بشار">08 - بشار</option>
+          <option value="09 - البليدة">09 - البليدة</option>
+          <option value="10 - البويرة">10 - البويرة</option>
+          <option value="11 - تمنراست">11 - تمنراست</option>
+          <option value="12 - تبسة">12 - تبسة</option>
+          <option value="13 - تلمسان">13 - تلمسان</option>
+          <option value="14 - تيارت">14 - تيارت</option>
+          <option value="15 - تيزي وزو">15 - تيزي وزو</option>
+          <option value="16 - الجزائر">16 - الجزائر</option>
+          <option value="17 - الجلفة">17 - الجلفة</option>
+          <option value="18 - جيجل">18 - جيجل</option>
+          <option value="19 - سطيف">19 - سطيف</option>
+          <option value="20 - سعيدة">20 - سعيدة</option>
+          <option value="21 - سكيكدة">21 - سكيكدة</option>
+          <option value="22 - سيدي بلعباس">22 - سيدي بلعباس</option>
+          <option value="23 - عنابة">23 - عنابة</option>
+          <option value="24 - قالمة">24 - قالمة</option>
+          <option value="25 - قسنطينة">25 - قسنطينة</option>
+          <option value="26 - المدية">26 - المدية</option>
+          <option value="27 - مستغانم">27 - مستغانم</option>
+          <option value="28 - المسيلة">28 - المسيلة</option>
+          <option value="29 - معسكر">29 - معسكر</option>
+          <option value="30 - ورقلة">30 - ورقلة</option>
+          <option value="31 - وهران">31 - وهران</option>
+          <option value="32 - البيض">32 - البيض</option>
+          <option value="33 - إليزي">33 - إليزي</option>
+          <option value="34 - برج بوعريريج">34 - برج بوعريريج</option>
+          <option value="35 - بومرداس">35 - بومرداس</option>
+          <option value="36 - الطارف">36 - الطارف</option>
+          <option value="37 - تندوف">37 - تندوف</option>
+          <option value="38 - تيسمسيلت">38 - تيسمسيلت</option>
+          <option value="39 - الوادي">39 - الوادي</option>
+          <option value="40 - خنشلة">40 - خنشلة</option>
+          <option value="41 - سوق أهراس">41 - سوق أهراس</option>
+          <option value="42 - تيبازة">42 - تيبازة</option>
+          <option value="43 - ميلة">43 - ميلة</option>
+          <option value="44 - عين الدفلى">44 - عين الدفلى</option>
+          <option value="45 - النعامة">45 - النعامة</option>
+          <option value="46 - عين تموشنت">46 - عين تموشنت</option>
+          <option value="47 - غرداية">47 - غرداية</option>
+          <option value="48 - غليزان">48 - غليزان</option>
+          <option value="49 - تيميمون">49 - تيميمون</option>
+          <option value="50 - برج باجي مختار">50 - برج باجي مختار</option>
+          <option value="51 - أولاد جلال">51 - أولاد جلال</option>
+          <option value="52 - بني عباس">52 - بني عباس</option>
+          <option value="53 - عين صالح">53 - عين صالح</option>
+          <option value="54 - عين قزام">54 - عين قزام</option>
+          <option value="55 - تقرت">55 - تقرت</option>
+          <option value="56 - جانت">56 - جانت</option>
+          <option value="57 - المغير">57 - المغير</option>
+          <option value="58 - المنيعة">58 - المنيعة</option>
+        </select>
+      </div>
+
+      <div class="row2">
+        <div>
+          <label for="quantite">الكمية</label>
+          <input type="number" id="quantite" min="1" value="1" required>
+        </div>
+        <div>
+          <label for="adresse">العنوان (اختياري)</label>
+          <input type="text" id="adresse" placeholder="الحي، البلدية...">
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">تأكيد الطلب</button>
+      <div class="status" id="statusMsg"></div>
+    </form>
+  </div>
+</section>
+
+<footer>© 2026 Boutique SI — جميع الحقوق محفوظة</footer>
+
+<div class="sticky-bar" id="stickyBar">
+  <div class="sb-price">2500 دج</div>
+  <button class="sb-btn" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">اطلب الآن</button>
+</div>
+
+<script>
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbwmrjmWbxqVwOvCqXuEUEKIuEFxbZ1yDzlVqIFvwl6RLQxls0SbIkYJAt-nuBA-kpX6vg/exec";
+
+  /* Scroll reveal */
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* Counter animation */
+  const statEls = document.querySelectorAll('.stat-num');
+  const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const target = parseInt(el.dataset.target, 10);
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 60));
+        const tick = () => {
+          current += step;
+          if(current >= target){ el.textContent = target; return; }
+          el.textContent = current;
+          requestAnimationFrame(tick);
+        };
+        tick();
+        statObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.4 });
+  statEls.forEach(el => statObserver.observe(el));
+
+  /* Countdown timer - resets each visit, 6 hour window */
+  const deadline = new Date().getTime() + (6*60*60*1000);
+  function updateTimer(){
+    const now = new Date().getTime();
+    let diff = deadline - now;
+    if(diff < 0) diff = 0;
+    const h = Math.floor(diff / (1000*60*60));
+    const m = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const s = Math.floor((diff % (1000*60)) / 1000);
+    document.getElementById('t-h').textContent = String(h).padStart(2,'0');
+    document.getElementById('t-m').textContent = String(m).padStart(2,'0');
+    document.getElementById('t-s').textContent = String(s).padStart(2,'0');
+  }
+  updateTimer();
+  setInterval(updateTimer, 1000);
+
+  /* Sticky bar on scroll */
+  const stickyBar = document.getElementById('stickyBar');
+  const heroEl = document.querySelector('.hero');
+  window.addEventListener('scroll', () => {
+    const heroBottom = heroEl.offsetTop + heroEl.offsetHeight;
+    if(window.scrollY > heroBottom){
+      stickyBar.classList.add('show');
+    } else {
+      stickyBar.classList.remove('show');
+    }
+  });
+
+  /* Color selection */
+  function selectColor(card, name){
+    document.querySelectorAll('.color-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+    document.getElementById('loun').value = name;
+    document.getElementById('order').scrollIntoView({behavior:'smooth'});
+  }
+
+  /* Form submit */
+  const form = document.getElementById('orderForm');
+  const statusMsg = document.getElementById('statusMsg');
+  const submitBtn = document.getElementById('submitBtn');
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+
+    const data = {
+      produit: "حذاء Boutique SI",
+      loun: document.getElementById('loun').value,
+      prix: 2500,
+      quantite: document.getElementById('quantite').value,
+      nom: document.getElementById('nom').value,
+      telephone: document.getElementById('telephone').value,
+      wilaya: document.getElementById('wilaya').value,
+      adresse: document.getElementById('adresse').value,
+      date: new Date().toLocaleString('fr-FR')
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "جاري الإرسال...";
+    statusMsg.className = "status";
+
+    try {
+      await fetch(SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(data)
+      });
+
+      statusMsg.textContent = "✓ تم إرسال طلبك بنجاح! سنتواصل معك قريباً.";
+      statusMsg.className = "status ok";
+      form.reset();
+      document.querySelectorAll('.color-card').forEach(c => c.classList.remove('active'));
+    } catch(err) {
+      statusMsg.textContent = "✗ حدث خطأ، حاول مجدداً.";
+      statusMsg.className = "status err";
+    }
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "تأكيد الطلب";
+  });
+</script>
+
+</body>
+</html>
